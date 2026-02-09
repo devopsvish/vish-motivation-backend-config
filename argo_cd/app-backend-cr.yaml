@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: motivation-backend-app
+  namespace: argo
+spec:
+  project: motivation-project
+  source:
+    repoURL: https://github.com/devopsvish/vish-motivation-backend-config.git
+    targetRevision: HEAD
+    path: backend
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: motivation
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true

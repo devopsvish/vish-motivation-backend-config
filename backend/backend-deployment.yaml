@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: motivation-backend-deploy
+  labels:
+    app: motivation-backend-deploy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: motivation-backend-pod
+  template:
+    metadata:
+      labels:
+        app: motivation-backend-pod
+    spec:
+      imagePullSecrets:
+        - name: motivation-secret
+      containers:
+        - name: motivation-backend
+          image: vishwesh126/vish-repos:motivation-backend
+          ports:
+          - containerPort: 5555
